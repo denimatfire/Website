@@ -1,36 +1,249 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" data-theme="light">
   <head>
-    <title>My Personal Website</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <title>Interactive Website</title>
+    <meta name="description" content="A modern, responsive, and interactive website demo built with vanilla HTML/CSS/JS." />
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Welcome to My Website!</h1>
-      <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Projects</a>
-        <a href="#">Contact</a>
-      </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="Homepage">
+          <img class="brand__logo" src="/assets/img/logo.svg" alt="Site logo" width="32" height="32" />
+          <span class="brand__text">Interact</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <button id="menu-toggle" class="icon-button mobile-nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+            <span class="icon">☰</span>
+          </button>
+          <ul id="nav-links" class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button id="theme-toggle" class="button button--ghost" aria-label="Toggle theme">🌙</button>
+          <a class="button button--primary" href="#contact">Get Started</a>
+        </div>
+      </div>
     </header>
-    <main>
-      <section>
-        <h2>About Me</h2>
-        <p>This is a section to introduce yourself. You can add an image here too!</p>
+
+    <main id="main">
+      <section id="home" class="section hero">
+        <div class="container grid grid--2cols">
+          <div class="hero__content">
+            <h1>Build engaging experiences with pure web fundamentals</h1>
+            <p class="lead">A clean, fast, and accessible starter showcasing tabs, modals, filtering, charts, and form validation.</p>
+            <div class="cta-group">
+              <button id="open-modal" class="button button--primary">Open Modal</button>
+              <a class="button button--ghost" href="#features">Explore Features</a>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="card hero-card">
+              <div class="hero-card__badge">Live</div>
+              <div class="hero-card__art" aria-hidden="true"></div>
+              <div class="hero-card__meta">
+                <div>
+                  <div class="kpi">99.98%</div>
+                  <div class="muted">Uptime</div>
+                </div>
+                <div>
+                  <div class="kpi">~40ms</div>
+                  <div class="muted">TTFB</div>
+                </div>
+                <div>
+                  <div class="kpi">A11y</div>
+                  <div class="muted">First-class</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-      <section>
-        <h2>Projects</h2>
-        <ul>
-          <li>Project 1: Description</li>
-          <li>Project 2: Description</li>
-        </ul>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2 class="section-title">Features</h2>
+          <div class="tabs" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Feature tabs">
+              <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Speed</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" tabindex="-1">Accessibility</button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" tabindex="-1">Simplicity</button>
+            </div>
+            <div class="tabpanels">
+              <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="tabpanel is-active">
+                <p>Minimal dependencies, maximized performance. Everything here runs on plain HTML, CSS, and JavaScript.</p>
+              </div>
+              <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="tabpanel">
+                <p>Semantic markup, keyboard support, and ARIA where needed. Focus management is built-in.</p>
+              </div>
+              <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="tabpanel">
+                <p>Clean architecture with small, reusable utilities. Easy to extend and maintain.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Gallery</h2>
+            <div class="filters" role="group" aria-label="Filter gallery by category">
+              <button class="chip is-active" data-filter="all">All</button>
+              <button class="chip" data-filter="ui">UI</button>
+              <button class="chip" data-filter="ux">UX</button>
+              <button class="chip" data-filter="dev">Dev</button>
+            </div>
+          </div>
+          <div class="grid gallery-grid" data-gallery>
+            <article class="card gallery-item" data-category="ui">
+              <div class="card__media placeholder-img"></div>
+              <div class="card__body">
+                <h3 class="card__title">Neumorphic Buttons</h3>
+                <p class="muted">Category: UI</p>
+              </div>
+            </article>
+            <article class="card gallery-item" data-category="ux">
+              <div class="card__media placeholder-img"></div>
+              <div class="card__body">
+                <h3 class="card__title">Onboarding Flow</h3>
+                <p class="muted">Category: UX</p>
+              </div>
+            </article>
+            <article class="card gallery-item" data-category="dev">
+              <div class="card__media placeholder-img"></div>
+              <div class="card__body">
+                <h3 class="card__title">Build Pipeline</h3>
+                <p class="muted">Category: Dev</p>
+              </div>
+            </article>
+            <article class="card gallery-item" data-category="ui">
+              <div class="card__media placeholder-img"></div>
+              <div class="card__body">
+                <h3 class="card__title">Color System</h3>
+                <p class="muted">Category: UI</p>
+              </div>
+            </article>
+            <article class="card gallery-item" data-category="ux">
+              <div class="card__media placeholder-img"></div>
+              <div class="card__body">
+                <h3 class="card__title">Flow Mapping</h3>
+                <p class="muted">Category: UX</p>
+              </div>
+            </article>
+            <article class="card gallery-item" data-category="dev">
+              <div class="card__media placeholder-img"></div>
+              <div class="card__body">
+                <h3 class="card__title">Testing Suite</h3>
+                <p class="muted">Category: Dev</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section">
+        <div class="container">
+          <h2 class="section-title">Dashboard</h2>
+          <div class="card chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="kpi">Daily Signups</div>
+                <div class="muted">Last 7 days</div>
+              </div>
+              <div class="chip">Live</div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="bar-chart" class="chart" viewBox="0 0 700 280" preserveAspectRatio="xMidYMid meet" aria-labelledby="chart-title" role="img">
+                <title id="chart-title">Bar chart showing daily signups</title>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container grid grid--2cols contact-grid">
+          <div>
+            <h2 class="section-title">Contact</h2>
+            <p>Have a question or feature request? Send a message and we'll get back to you shortly.</p>
+            <ul class="list">
+              <li>Built with accessibility in mind</li>
+              <li>Responsive from mobile to desktop</li>
+              <li>No build tools required</li>
+            </ul>
+          </div>
+          <div>
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required />
+                <small class="error" id="name-error" aria-live="polite"></small>
+              </div>
+              <div class="form-row">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
+                <small class="error" id="email-error" aria-live="polite"></small>
+              </div>
+              <div class="form-row">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+                <small class="error" id="message-error" aria-live="polite"></small>
+              </div>
+              <div class="form-row form-row--inline">
+                <label class="checkbox">
+                  <input id="terms" name="terms" type="checkbox" required />
+                  <span>I agree to the terms</span>
+                </label>
+                <small class="error" id="terms-error" aria-live="polite"></small>
+              </div>
+              <div class="form-actions">
+                <button id="submit" type="submit" class="button button--primary" disabled>Send Message</button>
+                <div id="form-status" class="form-status" aria-live="polite"></div>
+              </div>
+            </form>
+          </div>
+        </div>
       </section>
     </main>
-    <footer>
-      <p>© 2025 Your Name</p>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="muted">© <span id="year"></span> Interact. All rights reserved.</div>
+        <div class="muted">Built with ❤️ using web standards.</div>
+      </div>
     </footer>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div id="modal-overlay" class="modal__overlay" tabindex="-1"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+        <header class="modal__header">
+          <h2 id="modal-title" class="modal__title">Hello there 👋</h2>
+          <button id="close-modal" class="icon-button" aria-label="Close modal">✕</button>
+        </header>
+        <div class="modal__body">
+          <p id="modal-desc">This is a fully accessible modal component with focus trapping and ESC to close.</p>
+        </div>
+        <footer class="modal__footer">
+          <button class="button button--ghost" id="modal-cancel">Cancel</button>
+          <button class="button button--primary" id="modal-ok">Sounds good</button>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="/assets/js/main.js"></script>
   </body>
-</html>
+  </html>
